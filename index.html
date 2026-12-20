@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071e17">
+  <title>FinTrack — Keuangan Pribadi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- H1: HALAMAN LOGIN DAN DAFTAR AKUN -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-brand-panel">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd">
+            <path d="M6 4.5H27C28.8 4.5 29.8 5.2 30.6 6.1C31.1 6.7 31.8 6.8 33.2 6.8C37 6.8 39.5 9.2 39.5 13V28.5C39.5 32.4 36.4 35.5 32.5 35.5H7.5C3.6 35.5 0.5 32.4 0.5 28.5V10.2C0.5 6.8 2.9 4.5 6 4.5ZM8.1 11C6.55 11 5.3 12.25 5.3 13.8V27.9C5.3 29.45 6.55 30.7 8.1 30.7H31.9C33.45 30.7 34.7 29.45 34.7 27.9V13.8C34.7 12.25 33.45 11 31.9 11H8.1Z"/>
+            <rect x="24.5" y="18.85" width="7.6" height="4" rx="2"/>
+          </svg>
+        </div>
+        <h1>FinTrack</h1>
+        <p>Kelola Keuangan Jadi Lebih Mudah &amp; Terencana</p>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <form id="loginForm" class="auth-card" novalidate>
+        <h2>Masuk ke akunmu</h2>
+        <label for="loginEmail">Alamat Email</label>
+        <input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="username" required>
+        <label for="loginPassword">Kata Sandi</label>
+        <input id="loginPassword" type="password" placeholder="Minimal 8 karakter" autocomplete="current-password" required>
+        <label class="remember-row">
+          <input id="rememberMe" type="checkbox">
+          <span class="checkbox-box" aria-hidden="true"></span>
+          <span>Ingat Saya</span>
+        </label>
+        <button class="btn btn-primary btn-full" type="submit">Masuk ke FinTrack</button>
+        <p class="auth-switch">Belum punya akun? <button type="button" class="text-button" id="showRegister">Daftar</button></p>
+        <p id="loginMessage" class="form-message" role="alert"></p>
+      </form>
+
+      <form id="registerForm" class="auth-card hidden" novalidate>
+        <h2>Buat akun FinTrack</h2>
+        <label for="registerName">Nama Lengkap</label>
+        <input id="registerName" type="text" placeholder="Nama kamu" autocomplete="name" required>
+        <label for="registerEmail">Alamat Email</label>
+        <input id="registerEmail" type="email" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="registerPassword">Kata Sandi</label>
+        <input id="registerPassword" type="password" placeholder="Minimal 8 karakter" minlength="8" autocomplete="new-password" required>
+        <label for="registerPasswordAgain">Ulangi Kata Sandi</label>
+        <input id="registerPasswordAgain" type="password" placeholder="Masukkan ulang kata sandi" minlength="8" autocomplete="new-password" required>
+        <button class="btn btn-primary btn-full" type="submit">Daftar Akun</button>
+        <p class="auth-switch">Sudah punya akun? <button type="button" class="text-button" id="showLogin">Masuk</button></p>
+        <p id="registerMessage" class="form-message" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="#beranda" data-nav="dashboard">
+        <span class="mini-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd">
+            <path d="M6 4.5H27C28.8 4.5 29.8 5.2 30.6 6.1C31.1 6.7 31.8 6.8 33.2 6.8C37 6.8 39.5 9.2 39.5 13V28.5C39.5 32.4 36.4 35.5 32.5 35.5H7.5C3.6 35.5 0.5 32.4 0.5 28.5V10.2C0.5 6.8 2.9 4.5 6 4.5ZM8.1 11C6.55 11 5.3 12.25 5.3 13.8V27.9C5.3 29.45 6.55 30.7 8.1 30.7H31.9C33.45 30.7 34.7 29.45 34.7 27.9V13.8C34.7 12.25 33.45 11 31.9 11H8.1Z"/>
+            <rect x="24.5" y="18.85" width="7.6" height="4" rx="2"/>
+          </svg>
+        </span>
+        <span>FinTrack</span>
+      </a>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-nav="dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </span>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" data-nav="transactions">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V4a1 1 0 0 1 1-1Z"/>
+              <path d="M9 8h6M9 12h6M9 16h4"/>
+            </svg>
+          </span>
+          <span>Transaksi</span>
+        </button>
+        <button class="nav-item" data-nav="add">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+          <span>Tambah</span>
+        </button>
+        <button class="nav-item" data-nav="report">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+            </svg>
+          </span>
+          <span>Rekap</span>
+        </button>
+        <button class="nav-item nav-logout" id="logoutButton">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </span>
+          <span>Keluar</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="mini-brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd">
+              <path d="M6 4.5H27C28.8 4.5 29.8 5.2 30.6 6.1C31.1 6.7 31.8 6.8 33.2 6.8C37 6.8 39.5 9.2 39.5 13V28.5C39.5 32.4 36.4 35.5 32.5 35.5H7.5C3.6 35.5 0.5 32.4 0.5 28.5V10.2C0.5 6.8 2.9 4.5 6 4.5ZM8.1 11C6.55 11 5.3 12.25 5.3 13.8V27.9C5.3 29.45 6.55 30.7 8.1 30.7H31.9C33.45 30.7 34.7 29.45 34.7 27.9V13.8C34.7 12.25 33.45 11 31.9 11H8.1Z"/>
+              <rect x="24.5" y="18.85" width="7.6" height="4" rx="2"/>
+            </svg>
+          </span>
+          <span>FinTrack</span>
+        </div>
+        <div class="topbar-spacer"></div>
+        <button class="avatar" id="profileButton" title="Profil pengguna">S</button>
+      </header>
+
+      <!-- H2: DASHBOARD -->
+      <section id="page-dashboard" class="page active-page">
+        <div class="page-heading dashboard-heading">
+          <div>
+            <h1 id="greeting">Halo</h1>
+            <p>Senang melihatmu kembali hari ini!</p>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dashboard-left">
+            <article class="balance-card">
+              <span class="eyebrow">Saldo</span>
+              <div class="balance-amount"><span>Rp</span> <strong id="dashboardBalance">0</strong></div>
+              <p id="dashboardPeriodText" class="muted-on-green">Total pemasukan dikurangi total pengeluaran.</p>
+              <div class="income-expense-grid">
+                <div class="small-stat"><span>Pemasukan</span><strong id="dashboardIncome">Rp 0</strong></div>
+                <div class="small-stat"><span>Pengeluaran</span><strong id="dashboardExpense">Rp 0</strong></div>
+              </div>
+            </article>
+            <div class="quick-actions">
+              <button class="quick-action" data-nav="add">
+                <span class="quick-icon highlighted" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </span>
+                <span>Catat</span>
+              </button>
+              <button class="quick-action" data-nav="transactions">
+                <span class="quick-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3h12a1 1 0 0 1 1 1v17l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V4a1 1 0 0 1 1-1Z"/>
+                    <path d="M9 8h6M9 12h6M9 16h4"/>
+                  </svg>
+                </span>
+                <span>Riwayat</span>
+              </button>
+              <button class="quick-action" data-nav="report">
+                <span class="quick-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                    <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                  </svg>
+                </span>
+                <span>Rekap</span>
+              </button>
+            </div>
+          </div>
+          <section class="latest-section">
+            <div class="section-title-row">
+              <h2>Transaksi Terbaru</h2>
+              <button class="text-button light-link" data-nav="transactions">Lihat Semua</button>
+            </div>
+            <div id="latestTransactions" class="latest-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- H3: FORM TRANSAKSI (TAMBAH / UBAH) -->
+      <section id="page-add" class="page">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow gold-text">CATAT TRANSAKSI</span>
+            <h1 id="addPageTitle">Tambah Transaksi</h1>
+          </div>
+        </div>
+        <form id="transactionForm" class="form-card transaction-form" novalidate>
+          <div class="segmented-control" role="group" aria-label="Jenis transaksi">
+            <button type="button" class="segment selected" data-kind="expense">Pengeluaran</button>
+            <button type="button" class="segment" data-kind="income">Pemasukan</button>
+          </div>
+          <input type="hidden" id="transactionKind" value="expense">
+
+          <label for="transactionAmount">Nominal (Rp)</label>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix">Rp</span>
+            <input id="transactionAmount" class="amount-input" type="text" inputmode="numeric" placeholder="50.000" required>
+          </div>
+
+          <label>Kategori</label>
+          <div id="categoryChoices" class="category-choices"></div>
+          <input type="hidden" id="transactionCategory" value="Makan">
+
+          <label for="transactionDate">Tanggal</label>
+          <div class="date-input-wrap">
+            <span id="transactionDateLabel" class="date-display-text">6 Des 2026</span>
+            <input id="transactionDate" type="date" required>
+          </div>
+
+          <label for="transactionNote">Catatan (opsional)</label>
+          <textarea id="transactionNote" rows="3" placeholder="Makan siang bersama teman"></textarea>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="cancelTransaction">Batal</button>
+            <button type="submit" class="btn btn-primary" id="saveTransaction">Simpan Transaksi</button>
+          </div>
+          <p id="transactionMessage" class="form-message" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- H4: DAFTAR TRANSAKSI -->
+      <section id="page-transactions" class="page">
+        <div class="page-heading history-heading">
+          <div>
+            <span class="eyebrow gold-text">BUKU KAS &amp; ARSIP</span>
+            <h1>Daftar Transaksi</h1>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="transactionSearch" type="search" placeholder="Cari catatan atau nominal">
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="period-pill-wrap">
+            <select id="historyMonth" class="month-select-chip" aria-label="Pilih bulan transaksi"></select>
+          </div>
+          <label class="date-filter-chip" title="Filter berdasarkan tanggal spesifik">
+            <span id="historyDateLabel">Semua Tanggal</span>
+            <input id="historyDate" type="date" aria-label="Filter tanggal spesifik">
+          </label>
+          <button type="button" id="clearHistoryDate" class="filter-chip-clear hidden" aria-label="Hapus filter tanggal" title="Reset tanggal">✕</button>
+          <button class="filter-chip selected" data-filter="all">Semua</button>
+          <button class="filter-chip" data-filter="expense">Pengeluaran</button>
+          <button class="filter-chip" data-filter="income">Pemasukan</button>
+          <div id="historyCategoryFilters" class="category-filter-list"></div>
+        </div>
+
+        <div class="history-stats">
+          <article class="mini-stat-card"><span>Total Pemasukan</span><strong id="historyIncome">Rp 0</strong></article>
+          <article class="mini-stat-card"><span>Total Pengeluaran</span><strong id="historyExpense">Rp 0</strong></article>
+          <article class="mini-stat-card"><span>Jumlah Transaksi</span><strong id="historyCount">0 Transaksi</strong></article>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>TANGGAL</th>
+                  <th>KETERANGAN</th>
+                  <th>KATEGORI</th>
+                  <th>JENIS</th>
+                  <th class="align-right">NOMINAL</th>
+                  <th class="align-center">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="transactionTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyHistory" class="empty-state hidden">Belum ada transaksi yang sesuai dengan filter.</div>
+        </div>
+      </section>
+
+      <!-- H5: REKAP BULANAN -->
+      <section id="page-report" class="page">
+        <div class="page-heading report-heading">
+          <div>
+            <span class="eyebrow gold-text">LAPORAN FINANSIAL</span>
+            <h1>Rekap Bulanan</h1>
+          </div>
+          <button id="exportButton" class="btn btn-primary export-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Ekspor Excel</span>
+          </button>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-left">
+            <div class="month-switcher">
+              <button id="previousMonth" aria-label="Bulan sebelumnya">‹</button>
+              <strong id="reportMonthLabel">Desember 2026</strong>
+              <button id="nextMonth" aria-label="Bulan berikutnya">›</button>
+            </div>
+
+            <article class="report-balance-card">
+              <span class="eyebrow">SALDO BULANAN</span>
+              <div class="report-balance" id="reportBalance">+Rp 0</div>
+              <p class="muted-on-green">Total pemasukan dikurangi total pengeluaran bulan ini.</p>
+              <div class="income-expense-grid report-stats">
+                <div class="small-stat">
+                  <span>Total pemasukan</span>
+                  <strong id="reportIncome">Rp 0</strong>
+                  <small id="incomeCompare">—</small>
+                </div>
+                <div class="small-stat">
+                  <span>Total pengeluaran</span>
+                  <strong id="reportExpense">Rp 0</strong>
+                  <small id="expenseCompare">—</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="budget-card">
+              <h2>Target Batas Pengeluaran Bulanan</h2>
+              <label for="monthlyBudget">Target (Rp)</label>
+              <div class="budget-input-row">
+                <span>Rp</span>
+                <input id="monthlyBudget" type="text" inputmode="numeric" placeholder="Contoh: 8.000.000">
+              </div>
+              <div class="progress-track"><div id="budgetProgress" class="progress-fill"></div></div>
+              <p id="budgetSummary" class="budget-summary">Atur target batas pengeluaran bulananmu.</p>
+            </article>
+          </div>
+
+          <article class="category-card">
+            <div class="category-card-heading">
+              <h2>Pengeluaran per Kategori</h2>
+              <span id="categoryCount">0 Kategori</span>
+            </div>
+            <div id="categoryStack" class="category-stack"></div>
+            <div id="categoryBreakdown" class="category-breakdown"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
