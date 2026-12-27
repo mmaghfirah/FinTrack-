@@ -798,11 +798,11 @@ $('loginForm').addEventListener('submit', async (event) => {
     let { data, error } = await sb.auth.signInWithPassword({ email, password });
 
     // Jika akun demo belum pernah dibuat di Supabase, buat otomatis + isi data contoh
-    if (error && email === 'sarah@fintrack.demo' && password === 'fintrack123') {
+    if (error && email === 'firah@fintrack.demo' && password === 'firah123') {
       const signUpRes = await sb.auth.signUp({
         email,
         password,
-        options: { data: { full_name: 'Sarah Putri' } }
+        options: { data: { full_name: 'Firah' } }
       });
       if (!signUpRes.error && signUpRes.data?.user && signUpRes.data?.session) {
         await seedDemoDataIfEmpty(signUpRes.data.user.id);
